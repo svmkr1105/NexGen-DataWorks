@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Generator - NexGen DataWorks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====== GLOBAL STYLES ====== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F4F7FB;
+            color: #243B53;
+            line-height: 1.5;
+        }
+        /* ====== PASSWORD SCREEN ====== */
+        
+        .password-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #102A43;
+            /* Navy Blue */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .password-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .password-box img {
+            height: 70px;
+            margin-bottom: 20px;
+        }
+        
+        .password-box h2 {
+            color: #102A43;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .password-box p {
+            color: #627D98;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .password-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E1E8F0;
+            border-radius: 6px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .password-box input:focus {
+            outline: none;
+            border-color: #2563EB;
+        }
+        
+        .password-box button {
+            width: 100%;
+            padding: 12px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .password-box button:hover {
+            background: #1D4ED8;
+        }
+        
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            display: none;
+        }
+        /* ====== MAIN CONTENT (Hidden initially) ====== */
+        
+        #main-content {
+            display: none;
+            /* Hidden until password is correct */
+        }
+        /* ====== HEADER ====== */
+        
+        .top-nav {
+            background: #102A43;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .top-nav h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .top-nav a {
+            color: #14B8A6;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        /* ====== FORM CONTAINER ====== */
+        
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(16, 42, 67, 0.05);
+            border: 1px solid #E1E8F0;
+            margin-bottom: 40px;
+        }
+        
+        .form-card h2 {
+            color: #102A43;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #F4F7FB;
+            padding-bottom: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .form-group.full {
+            grid-column: span 2;
+        }
+        
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #627D98;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid #E1E8F0;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #243B53;
+            outline: none;
+            transition: 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn-generate {
+            grid-column: span 2;
+            background: #2563EB;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        
+        .btn-generate:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+        /* ====== PREVIEW SECTION ====== */
+        
+        #preview-section {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .preview-header h2 {
+            color: #102A43;
+        }
+        
+        .btn-print {
+            background: #14B8A6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        
+        .btn-print:hover {
+            background: #0D9488;
+        }
+        /* ====== A4 LETTER STYLES ====== */
+        
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            padding: 12mm 18mm;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border-top: 6px solid #102A43;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #E1E8F0;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header img {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .header-right {
+            text-align: right;
+            font-size: 10px;
+            color: #243B53;
+        }
+        
+        .header-right p {
+            margin-bottom: 2px;
+        }
+        
+        .header-right p strong {
+            color: #2563EB;
+            font-size: 11px;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            opacity: 0.08;
+            width: 85%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .top-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 10.5px;
+        }
+        
+        .ref-no,
+        .date {
+            font-weight: 600;
+            color: #102A43;
+        }
+        
+        .to-address {
+            margin-bottom: 12px;
+            font-size: 11px;
+            background: #F4F7FB;
+            padding: 8px 12px;
+            border-left: 3px solid #14B8A6;
+            border-radius: 4px;
+        }
+        
+        .to-address p {
+            margin-bottom: 2px;
+        }
+        
+        .subject {
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 12px;
+            text-align: center;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(90deg, #102A43, #2563EB);
+            padding: 8px 0;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+        
+        .salutation {
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 11.5px;
+        }
+        
+        .body-text p {
+            margin-bottom: 8px;
+            text-align: justify;
+            font-size: 11px;
+        }
+        
+        .highlight {
+            font-weight: 600;
+            color: #102A43;
+        }
+        
+        .details-table {
+            width: 100%;
+            margin: 10px 0 12px 0;
+            border-collapse: collapse;
+            background: #ffffff;
+            font-size: 10.5px;
+            border: 1px solid #E1E8F0;
+        }
+        
+        .details-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #E1E8F0;
+        }
+        
+        .details-table td:first-child {
+            font-weight: 600;
+            color: #102A43;
+            width: 30%;
+            background: #F4F7FB;
+        }
+        
+        .details-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .section-heading {
+            font-weight: 700;
+            color: #2563EB;
+            font-size: 11.5px;
+            margin: 12px 0 6px 0;
+            border-bottom: 1px solid #E1E8F0;
+            padding-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .section-heading::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 14px;
+            background: #14B8A6;
+            border-radius: 2px;
+        }
+        
+        .body-text ol {
+            margin-left: 16px;
+            margin-bottom: 8px;
+            font-size: 10.5px;
+        }
+        
+        .body-text li {
+            margin-bottom: 2px;
+            text-align: justify;
+        }
+        
+        .signature-area {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            page-break-inside: avoid;
+        }
+        
+        .signature-box {
+            width: 45%;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #102A43;
+            margin-bottom: 4px;
+            width: 80%;
+        }
+        
+        .signature-name {
+            font-weight: 700;
+            color: #102A43;
+            font-size: 11px;
+        }
+        
+        .signature-designation {
+            font-size: 9.5px;
+            color: #627D98;
+        }
+        
+        .footer {
+            position: absolute;
+            bottom: 10mm;
+            left: 18mm;
+            right: 18mm;
+            text-align: center;
+            font-size: 8.5px;
+            color: #627D98;
+            border-top: 1px solid #E1E8F0;
+            padding-top: 8px;
+        }
+        
+        .footer p {
+            margin-bottom: 2px;
+        }
+        
+        .footer strong {
+            color: #102A43;
+            letter-spacing: 0.5px;
+        }
+        /* ====== PRINT SPECIFIC ====== */
+        
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .top-nav,
+            .form-card,
+            .preview-header,
+            .password-screen {
+                display: none !important;
+            }
+            .container {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            #main-content {
+                display: block !important;
+            }
+            #preview-section {
+                display: block !important;
+                margin: 0;
+            }
+            .a4-page {
+                box-shadow: none;
+                width: 100%;
+                min-height: 100vh;
+                padding: 10mm 15mm;
+                border-top: 6px solid #102A43;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .watermark {
+                opacity: 0.1 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+        /* ====== RESPONSIVE ====== */
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full {
+                grid-column: span 1;
+            }
+            .btn-generate {
+                grid-column: span 1;
+            }
+            .preview-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            .a4-page {
+                width: 100%;
+                min-height: auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PASSWORD SCREEN (Visible first) -->
+    <div class="password-screen" id="password-screen">
+        <div class="password-box">
+            <img src="logo.png" alt="Logo">
+            <h2>Secure Access</h2>
+            <p>Enter password to access the letter generator.</p>
+            <input type="password" id="password-input" placeholder="Enter Password" autocomplete="off">
+            <button onclick="checkPassword()">Unlock Generator</button>
+            <div class="error-msg" id="error-msg">Incorrect Password. Please try again.</div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT (Hidden by default) -->
+    <div id="main-content">
+        <!-- Top Navbar -->
+        <div class="top-nav">
+            <h1>NexGen DataWorks - Letter Generator</h1>
+            <a href="/">← Back to Website</a>
+        </div>
+
+        <div class="container">
+            <!-- FORM SECTION -->
+            <div class="form-card" id="form-section">
+                <h2>Enter Candidate Details</h2>
+                <form id="letter-form" class="form-grid" onsubmit="generateLetter(event)">
+                    <div class="form-group">
+                        <label>Candidate Full Name</label>
+                        <input type="text" id="candidateName" placeholder="e.g. Surjeet Kumar" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Designation</label>
+                        <input type="text" id="designation" placeholder="e.g. Business Research Associate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Joining Date</label>
+                        <input type="text" id="joiningDate" placeholder="e.g. 15th December 2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Employment Type</label>
+                        <select id="employmentType">
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Candidate Address</label>
+                        <input type="text" id="candidateAddress" placeholder="e.g. 123, Street Name, City, State, ZIP" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Candidate Email</label>
+                        <input type="email" id="candidateEmail" placeholder="e.g. rahul@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Candidate Mobile</label>
+                        <input type="tel" id="candidateMobile" placeholder="e.g. +91 9876543210" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>Reference No.</label>
+                        <input type="text" id="refNo" value="NGD/HR/2026/001" required>
+                    </div>
+
+                    <button type="submit" class="btn-generate">Generate Joining Letter</button>
+                </form>
+            </div>
+
+            <!-- PREVIEW SECTION (Initially Hidden) -->
+            <div id="preview-section">
+                <div class="preview-header">
+                    <h2>Letter Preview</h2>
+                    <button class="btn-print" onclick="window.print()">
+                        🖨️ Print / Save as PDF
+                    </button>
+                </div>
+
+                <!-- A4 PAGE BEGINS -->
+                <div class="a4-page">
+                    <img src="logo.png" alt="Watermark" class="watermark">
+
+                    <div class="header">
+                        <img src="logo.png" alt="NexGen DataWorks Logo">
+                        <div class="header-right">
+                            <p><strong>NexGen DataWorks</strong></p>
+                            <p>India (Remote Operations)</p>
+                            <p>nexgendata01@gmail.com</p>
+                            <p>+91-8226856057</p>
+                        </div>
+                    </div>
+
+                    <div class="content">
+                        <div class="top-info">
+                            <div class="ref-no">Ref No: <span id="out-ref">NGD/HR/2026/001</span></div>
+                            <div class="date">Date: <span id="currentDate"></span></div>
+                        </div>
+
+                        <div class="to-address">
+                            <p><strong>To,</strong></p>
+                            <p><strong>Employee Name:</strong> <span class="highlight" id="out-name">[Candidate Name]</span></p>
+                            <p><strong>Address:</strong> <span id="out-address">[Address]</span></p>
+                            <p><strong>Email:</strong> <span id="out-email">[Email]</span> | <strong>Mobile:</strong> <span id="out-mobile">[Mobile]</span></p>
+                        </div>
+
+                        <div class="subject">
+                            Appointment and Joining Confirmation
+                        </div>
+
+                        <div class="salutation">
+                            Dear <span class="highlight" id="out-name-salutation">[Candidate Name]</span>,
+                        </div>
+
+                        <div class="body-text">
+                            <p>
+                                We are pleased to welcome you to <strong>NexGen DataWorks</strong>. We are happy to confirm your joining for the position of <span class="highlight" id="out-designation">[Designation]</span>. We look forward to your contribution
+                                to our online business research and data operations.
+                            </p>
+
+                            <table class="details-table">
+                                <tr>
+                                    <td>Company Name</td>
+                                    <td>NexGen DataWorks</td>
+                                </tr>
+                                <tr>
+                                    <td>Designation</td>
+                                    <td id="out-designation-table">[Designation]</td>
+                                </tr>
+                                <tr>
+                                    <td>Department</td>
+                                    <td>Business Research & Data Operations</td>
+                                </tr>
+                                <tr>
+                                    <td>Employment Type</td>
+                                    <td id="out-employment">[Full-Time]</td>
+                                </tr>
+                                <tr>
+                                    <td>Work Mode</td>
+                                    <td>Remote / Work From Home</td>
+                                </tr>
+                                <tr>
+                                    <td>Joining Date</td>
+                                    <td id="out-joining-date">[Joining Date]</td>
+                                </tr>
+                                <tr>
+                                    <td>Reporting To</td>
+                                    <td>Founder / Authorized Team Supervisor</td>
+                                </tr>
+                            </table>
+
+                            <div class="section-heading">Roles and Responsibilities</div>
+                            <p>Your responsibilities will include:</p>
+                            <ol>
+                                <li>Researching international business events, exhibitions, and trade shows.</li>
+                                <li>Collecting event details from official websites and reliable online sources.</li>
+                                <li>Researching event organizers, exhibitors, companies, and potential buyers.</li>
+                                <li>Finding publicly available business contact information and professional email addresses.</li>
+                                <li>Maintaining and organizing research data using Microsoft Excel and Google Sheets.</li>
+                                <li>Preparing professional business emails and supporting email outreach activities.</li>
+                                <li>Updating research records and maintaining accurate data.</li>
+                                <li>Following company guidelines for data privacy, professional communication, and responsible research.</li>
+                            </ol>
+
+                            <div class="section-heading">Work Arrangement & Professional Conduct</div>
+                            <p>
+                                This is a remote working position. The employee is expected to have access to a suitable computer, a stable internet connection, and basic tools. You are expected to maintain professionalism, honesty, accuracy, discipline, and confidentiality while performing
+                                your duties. Company information, research records, and internal documents must not be shared with unauthorized individuals.
+                            </p>
+                            <p>
+                                Your working schedule, compensation, and other employment conditions will be communicated separately in writing. Any changes to your role will be communicated by the authorized management.
+                            </p>
+                        </div>
+
+                        <div class="signature-area">
+                            <div class="signature-box">
+                                <p style="font-size: 9.5px; margin-bottom: 20px; color: #627D98;">Employee Acceptance:</p>
+                                <div class="signature-line"></div>
+                                <div class="signature-name" id="out-name-sign">[Candidate Name]</div>
+                                <div class="signature-designation">Signature & Date</div>
+                            </div>
+                            <div class="signature-box" style="text-align: right;">
+                                <p style="font-size: 9.5px; margin-bottom: 20px; color: #627D98;">For NexGen DataWorks:</p>
+                                <div class="signature-line" style="margin-left: auto;"></div>
+                                <div class="signature-name">Shivam Kumar</div>
+                                <div class="signature-designation">Founder, NexGen DataWorks</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                        <p><strong>NEXGEN DATAWORKS</strong> | Research • Connect • Grow</p>
+                        <p>Online Business Research & Data Operations | 100% Remote / Work From Home</p>
+                    </div>
+                </div>
+                <!-- A4 PAGE ENDS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- PASSWORD LOGIC ---
+        // Yahan apna password set karein
+        const CORRECT_PASSWORD = "NexGen@2026";
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            if (input === CORRECT_PASSWORD) {
+                // Password Sahi hai
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                errorMsg.style.display = 'none';
+
+                // Set current date
+                const today = new Date();
+                const options = {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                };
+                document.getElementById('currentDate').textContent = today.toLocaleDateString('en-GB', options);
+            } else {
+                // Password Galat hai
+                errorMsg.style.display = 'block';
+                document.getElementById('password-input').value = '';
+                document.getElementById('password-input').focus();
+            }
+        }
+
+        // Enter key dabane par bhi password check ho
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // --- LETTER GENERATION LOGIC ---
+        function generateLetter(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('candidateName').value;
+            const designation = document.getElementById('designation').value;
+            const joiningDate = document.getElementById('joiningDate').value;
+            const employmentType = document.getElementById('employmentType').value;
+            const address = document.getElementById('candidateAddress').value;
+            const email = document.getElementById('candidateEmail').value;
+            const mobile = document.getElementById('candidateMobile').value;
+            const refNo = document.getElementById('refNo').value;
+
+            document.getElementById('out-name').textContent = name;
+            document.getElementById('out-name-salutation').textContent = name;
+            document.getElementById('out-name-sign').textContent = name;
+            document.getElementById('out-designation').textContent = designation;
+            document.getElementById('out-designation-table').textContent = designation;
+            document.getElementById('out-joining-date').textContent = joiningDate;
+            document.getElementById('out-employment').textContent = employmentType;
+            document.getElementById('out-address').textContent = address;
+            document.getElementById('out-email').textContent = email;
+            document.getElementById('out-mobile').textContent = mobile;
+            document.getElementById('out-ref').textContent = refNo;
+
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('preview-section').style.display = 'block';
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+
+</html>
