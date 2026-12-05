@@ -19,7 +19,14 @@
             font-family: 'Inter', sans-serif;
             background: #F4F7FB;
             color: #243B53;
-            line-height: 1.5;
+            line-height: 1.4;
+            font-size: 11px;
+        }
+        /* ====== PRINT SETTINGS ====== */
+        
+        @page {
+            size: A4 portrait;
+            margin: 0;
         }
         /* ====== PASSWORD SCREEN ====== */
         
@@ -30,7 +37,6 @@
             width: 100%;
             height: 100%;
             background: #102A43;
-            /* Navy Blue */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -104,13 +110,11 @@
             margin-top: 10px;
             display: none;
         }
-        /* ====== MAIN CONTENT (Hidden initially) ====== */
+        /* ====== MAIN CONTENT ====== */
         
         #main-content {
             display: none;
-            /* Hidden until password is correct */
         }
-        /* ====== HEADER ====== */
         
         .top-nav {
             background: #102A43;
@@ -259,14 +263,16 @@
         
         .a4-page {
             width: 210mm;
-            min-height: 297mm;
+            height: 297mm;
             background: #ffffff;
-            padding: 12mm 18mm;
+            padding: 10mm 15mm;
             position: relative;
             margin: 0 auto;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             border-top: 6px solid #102A43;
+            display: flex;
+            flex-direction: column;
         }
         
         .header {
@@ -274,39 +280,38 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 2px solid #E1E8F0;
-            padding-bottom: 12px;
+            padding-bottom: 10px;
             margin-bottom: 15px;
             position: relative;
             z-index: 10;
         }
+        /* Header Logo Size */
         
         .header img {
-            height: 75px;
+            height: 85px;
             width: auto;
             object-fit: contain;
         }
         
         .header-right {
             text-align: right;
-            font-size: 10px;
+            font-size: 9.5px;
             color: #243B53;
-        }
-        
-        .header-right p {
-            margin-bottom: 2px;
+            line-height: 1.3;
         }
         
         .header-right p strong {
             color: #2563EB;
-            font-size: 11px;
+            font-size: 10.5px;
         }
+        /* Watermark */
         
         .watermark {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) rotate(-30deg);
-            opacity: 0.08;
+            opacity: 0.15;
             width: 85%;
             pointer-events: none;
             z-index: 0;
@@ -315,83 +320,90 @@
         .content {
             position: relative;
             z-index: 10;
+            flex: 1;
         }
         
         .top-info {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 10.5px;
+            margin-bottom: 10px;
+            font-size: 10px;
         }
         
-        .ref-no,
         .date {
             font-weight: 600;
             color: #102A43;
+            text-align: right;
+            width: 100%;
+            display: block;
         }
         
         .to-address {
-            margin-bottom: 12px;
-            font-size: 11px;
-            background: #F4F7FB;
-            padding: 8px 12px;
+            margin-bottom: 10px;
+            font-size: 10.5px;
+            background: rgba(244, 247, 251, 0.7);
+            padding: 6px 10px;
             border-left: 3px solid #14B8A6;
             border-radius: 4px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
         }
         
         .to-address p {
-            margin-bottom: 2px;
+            margin-bottom: 0;
         }
         
         .subject {
             font-weight: 700;
-            font-size: 13px;
-            margin-bottom: 12px;
+            font-size: 12px;
+            margin-bottom: 10px;
             text-align: center;
             text-transform: uppercase;
             color: #ffffff;
             background: linear-gradient(90deg, #102A43, #2563EB);
-            padding: 8px 0;
+            padding: 6px 0;
             border-radius: 4px;
             letter-spacing: 0.5px;
         }
         
         .salutation {
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             font-weight: 600;
-            font-size: 11.5px;
+            font-size: 11px;
         }
         
         .body-text p {
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             text-align: justify;
-            font-size: 11px;
+            font-size: 10.5px;
         }
         
         .highlight {
             font-weight: 600;
             color: #102A43;
         }
+        /* Table Background Transparent */
         
         .details-table {
             width: 100%;
-            margin: 10px 0 12px 0;
+            margin: 8px 0 10px 0;
             border-collapse: collapse;
-            background: #ffffff;
-            font-size: 10.5px;
+            background: transparent;
+            font-size: 10px;
             border: 1px solid #E1E8F0;
         }
         
         .details-table td {
-            padding: 6px 10px;
+            padding: 4px 8px;
             border-bottom: 1px solid #E1E8F0;
         }
         
         .details-table td:first-child {
             font-weight: 600;
             color: #102A43;
-            width: 30%;
-            background: #F4F7FB;
+            width: 25%;
+            background: rgba(244, 247, 251, 0.7);
         }
         
         .details-table tr:last-child td {
@@ -401,10 +413,10 @@
         .section-heading {
             font-weight: 700;
             color: #2563EB;
-            font-size: 11.5px;
-            margin: 12px 0 6px 0;
+            font-size: 11px;
+            margin: 10px 0 4px 0;
             border-bottom: 1px solid #E1E8F0;
-            padding-bottom: 3px;
+            padding-bottom: 2px;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -414,32 +426,40 @@
             content: '';
             display: inline-block;
             width: 4px;
-            height: 14px;
+            height: 12px;
             background: #14B8A6;
             border-radius: 2px;
         }
         
+        .body-text ul,
         .body-text ol {
-            margin-left: 16px;
-            margin-bottom: 8px;
-            font-size: 10.5px;
+            margin-left: 14px;
+            margin-bottom: 6px;
+            font-size: 10px;
         }
         
         .body-text li {
             margin-bottom: 2px;
             text-align: justify;
         }
+        /* ====== BOTTOM SECTION ====== */
+        
+        .bottom-section {
+            position: relative;
+            z-index: 10;
+            margin-top: auto;
+        }
         
         .signature-area {
-            margin-top: 15px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            page-break-inside: avoid;
+            margin-bottom: 25px;
         }
         
         .signature-box {
             width: 45%;
+            position: relative;
         }
         
         .signature-line {
@@ -451,24 +471,30 @@
         .signature-name {
             font-weight: 700;
             color: #102A43;
-            font-size: 11px;
+            font-size: 10.5px;
         }
         
         .signature-designation {
-            font-size: 9.5px;
+            font-size: 9px;
             color: #627D98;
         }
         
-        .footer {
+        .stamp-img {
             position: absolute;
-            bottom: 10mm;
-            left: 18mm;
-            right: 18mm;
+            height: 75px;
+            top: -25px;
+            right: 15px;
+            opacity: 0.85;
+            z-index: -1;
+        }
+        
+        .footer {
             text-align: center;
-            font-size: 8.5px;
+            font-size: 8px;
             color: #627D98;
             border-top: 1px solid #E1E8F0;
-            padding-top: 8px;
+            padding-top: 6px;
+            padding-bottom: 5px;
         }
         
         .footer p {
@@ -508,13 +534,12 @@
                 box-shadow: none;
                 width: 100%;
                 min-height: 100vh;
-                padding: 10mm 15mm;
                 border-top: 6px solid #102A43;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
             .watermark {
-                opacity: 0.1 !important;
+                opacity: 0.15 !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -538,7 +563,8 @@
             }
             .a4-page {
                 width: 100%;
-                min-height: auto;
+                height: auto;
+                min-height: 100vh;
                 padding: 20px;
             }
         }
@@ -547,7 +573,7 @@
 
 <body>
 
-    <!-- PASSWORD SCREEN (Visible first) -->
+    <!-- PASSWORD SCREEN -->
     <div class="password-screen" id="password-screen">
         <div class="password-box">
             <img src="logo.png" alt="Logo">
@@ -559,9 +585,8 @@
         </div>
     </div>
 
-    <!-- MAIN CONTENT (Hidden by default) -->
+    <!-- MAIN CONTENT -->
     <div id="main-content">
-        <!-- Top Navbar -->
         <div class="top-nav">
             <h1>NexGen DataWorks - Letter Generator</h1>
             <a href="/">← Back to Website</a>
@@ -576,44 +601,68 @@
                         <label>Candidate Full Name</label>
                         <input type="text" id="candidateName" placeholder="e.g. Surjeet Kumar" required>
                     </div>
+
+                    <div class="form-group">
+                        <label>Employee ID</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="employeeId" placeholder="e.g. NGD-EMP-001" required style="flex: 1;">
+                            <button type="button" onclick="autoGenerateID()" style="background: #14B8A6; color: white; border: none; padding: 0 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.8rem;">Auto</button>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label>Designation</label>
-                        <input type="text" id="designation" placeholder="e.g. Business Research Associate" required>
+                        <select id="designation" required>
+                            <option value="" disabled selected>Select Designation</option>
+                            <option value="Founder">Founder</option>
+                            <option value="Co-Founder">Co-Founder</option>
+                            <option value="Operations Manager">Operations Manager</option>
+                            <option value="Team Leader">Team Leader</option>
+                            <option value="Team Coordinator">Team Coordinator</option>
+                            <option value="Business Research & Outreach Executive">Business Research & Outreach Executive</option>
+                            <option value="Data Research Executive">Data Research Executive</option>
+                            <option value="Client Relations Executive">Client Relations Executive</option>
+                            <option value="Admin & HR Coordinator">Admin & HR Coordinator</option>
+                            <option value="Other">Other (Type below)</option>
+                        </select>
+                        <input type="text" id="otherDesignation" placeholder="Type Custom Designation" style="display: none; margin-top: 8px;">
                     </div>
+
+                    <!-- 🔥 EMPLOYMENT TYPE ADDED BACK 🔥 -->
+                    <div class="form-group">
+                        <label>Employment Type</label>
+                        <select id="employmentType" required>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
+
                     <div class="form-group">
                         <label>Joining Date</label>
                         <input type="text" id="joiningDate" placeholder="e.g. 15th December 2026" required>
                     </div>
-                    <div class="form-group">
-                        <label>Employment Type</label>
-                        <select id="employmentType">
-                            <option value="Full-Time">Full-Time</option>
-                            <option value="Part-Time">Part-Time</option>
-                            <option value="Internship">Internship</option>
-                        </select>
-                    </div>
+
                     <div class="form-group full">
                         <label>Candidate Address</label>
                         <input type="text" id="candidateAddress" placeholder="e.g. 123, Street Name, City, State, ZIP" required>
                     </div>
+
                     <div class="form-group">
                         <label>Candidate Email</label>
                         <input type="email" id="candidateEmail" placeholder="e.g. rahul@example.com" required>
                     </div>
+
                     <div class="form-group">
                         <label>Candidate Mobile</label>
                         <input type="tel" id="candidateMobile" placeholder="e.g. +91 9876543210" required>
-                    </div>
-                    <div class="form-group full">
-                        <label>Reference No.</label>
-                        <input type="text" id="refNo" value="NGD/HR/2026/001" required>
                     </div>
 
                     <button type="submit" class="btn-generate">Generate Joining Letter</button>
                 </form>
             </div>
 
-            <!-- PREVIEW SECTION (Initially Hidden) -->
+            <!-- PREVIEW SECTION -->
             <div id="preview-section">
                 <div class="preview-header">
                     <h2>Letter Preview</h2>
@@ -622,14 +671,17 @@
                     </button>
                 </div>
 
-                <!-- A4 PAGE BEGINS -->
+                <!-- A4 PAGE -->
                 <div class="a4-page">
+                    <!-- Watermark -->
                     <img src="logo.png" alt="Watermark" class="watermark">
 
+                    <!-- HEADER -->
                     <div class="header">
                         <img src="logo.png" alt="NexGen DataWorks Logo">
                         <div class="header-right">
                             <p><strong>NexGen DataWorks</strong></p>
+                            <p>Business Research & Data Support</p>
                             <p>India (Remote Operations)</p>
                             <p>nexgendata01@gmail.com</p>
                             <p>+91-8226856057</p>
@@ -637,16 +689,18 @@
                     </div>
 
                     <div class="content">
+                        <!-- DATE ONLY -->
                         <div class="top-info">
-                            <div class="ref-no">Ref No: <span id="out-ref">NGD/HR/2026/001</span></div>
                             <div class="date">Date: <span id="currentDate"></span></div>
                         </div>
 
+                        <!-- TO ADDRESS -->
                         <div class="to-address">
-                            <p><strong>To,</strong></p>
                             <p><strong>Employee Name:</strong> <span class="highlight" id="out-name">[Candidate Name]</span></p>
-                            <p><strong>Address:</strong> <span id="out-address">[Address]</span></p>
-                            <p><strong>Email:</strong> <span id="out-email">[Email]</span> | <strong>Mobile:</strong> <span id="out-mobile">[Mobile]</span></p>
+                            <p><strong>Employee ID:</strong> <span id="out-emp-id">[ID]</span></p>
+                            <p><strong>Email:</strong> <span id="out-email">[Email]</span></p>
+                            <p><strong>Mobile:</strong> <span id="out-mobile">[Mobile]</span></p>
+                            <p style="grid-column: span 2;"><strong>Address:</strong> <span id="out-address">[Address]</span></p>
                         </div>
 
                         <div class="subject">
@@ -660,9 +714,27 @@
                         <div class="body-text">
                             <p>
                                 We are pleased to welcome you to <strong>NexGen DataWorks</strong>. We are happy to confirm your joining for the position of <span class="highlight" id="out-designation">[Designation]</span>. We look forward to your contribution
-                                to our online business research and data operations.
+                                to our business research operations.
                             </p>
 
+                            <!-- POSITION & WORK CATEGORY -->
+                            <div class="section-heading">Position & Work Category</div>
+                            <ul>
+                                <li><strong>Work Category:</strong> Business Research & Data Support, International Event Research, Lead Generation, B2B Research, Email Outreach, Data Collection & Management, Business Development Support.</li>
+                            </ul>
+
+                            <!-- JOB RESPONSIBILITIES -->
+                            <div class="section-heading">Job Responsibilities</div>
+                            <ul>
+                                <li>Conducting international event and company research.</li>
+                                <li>Collecting organizer and exhibitor information.</li>
+                                <li>Identifying potential buyers and business leads.</li>
+                                <li>Performing professional email outreach.</li>
+                                <li>Tracking customer responses.</li>
+                                <li>Maintaining Excel records and submitting work reports.</li>
+                            </ul>
+
+                            <!-- EMPLOYMENT DETAILS TABLE -->
                             <table class="details-table">
                                 <tr>
                                     <td>Company Name</td>
@@ -673,16 +745,16 @@
                                     <td id="out-designation-table">[Designation]</td>
                                 </tr>
                                 <tr>
-                                    <td>Department</td>
-                                    <td>Business Research & Data Operations</td>
-                                </tr>
-                                <tr>
                                     <td>Employment Type</td>
-                                    <td id="out-employment">[Full-Time]</td>
+                                    <td id="out-employment-type">[Employment Type]</td>
                                 </tr>
                                 <tr>
                                     <td>Work Mode</td>
                                     <td>Remote / Work From Home</td>
+                                </tr>
+                                <tr>
+                                    <td>Work Schedule</td>
+                                    <td>Flexible / As Assigned</td>
                                 </tr>
                                 <tr>
                                     <td>Joining Date</td>
@@ -694,60 +766,68 @@
                                 </tr>
                             </table>
 
-                            <div class="section-heading">Roles and Responsibilities</div>
-                            <p>Your responsibilities will include:</p>
-                            <ol>
-                                <li>Researching international business events, exhibitions, and trade shows.</li>
-                                <li>Collecting event details from official websites and reliable online sources.</li>
-                                <li>Researching event organizers, exhibitors, companies, and potential buyers.</li>
-                                <li>Finding publicly available business contact information and professional email addresses.</li>
-                                <li>Maintaining and organizing research data using Microsoft Excel and Google Sheets.</li>
-                                <li>Preparing professional business emails and supporting email outreach activities.</li>
-                                <li>Updating research records and maintaining accurate data.</li>
-                                <li>Following company guidelines for data privacy, professional communication, and responsible research.</li>
-                            </ol>
-
-                            <div class="section-heading">Work Arrangement & Professional Conduct</div>
-                            <p>
-                                This is a remote working position. The employee is expected to have access to a suitable computer, a stable internet connection, and basic tools. You are expected to maintain professionalism, honesty, accuracy, discipline, and confidentiality while performing
-                                your duties. Company information, research records, and internal documents must not be shared with unauthorized individuals.
+                            <!-- PERFORMANCE BASED COMPENSATION -->
+                            <div class="section-heading">Performance-Based Compensation</div>
+                            <p style="background: rgba(255, 251, 235, 0.8); padding: 6px; border-left: 3px solid #f59e0b; font-size: 10px; margin-bottom: 6px;">
+                                <strong>Note:</strong> This engagement does not include a fixed monthly salary. Compensation will be based on performance, valid and approved business leads, qualified prospects and genuine customer responses, according
+                                to the company's applicable performance-based payment policy.
                             </p>
-                            <p>
-                                Your working schedule, compensation, and other employment conditions will be communicated separately in writing. Any changes to your role will be communicated by the authorized management.
+
+                            <!-- TERMS & CONDITIONS -->
+                            <div class="section-heading">Terms & Conditions</div>
+                            <ul style="font-size: 9.5px;">
+                                <li>Employees must maintain strict confidentiality of company and client information.</li>
+                                <li>All submitted leads must be genuine, relevant, and accurate.</li>
+                                <li>Duplicate, fake, or invalid leads will not qualify for performance-based compensation.</li>
+                                <li>Employees must follow professional communication standards.</li>
+                                <li>Company data must not be shared, leaked, or misused.</li>
+                                <li>Work engagement and payment will follow the mutually agreed terms and applicable policies.</li>
+                            </ul>
+
+                            <!-- ACCEPTANCE -->
+                            <div class="section-heading">Acceptance</div>
+                            <p style="font-size: 9.5px; font-style: italic; margin-bottom: 4px;">
+                                "I have read and understood the terms of this engagement and agree to follow the responsibilities and policies of NexGen DataWorks."
                             </p>
                         </div>
+                    </div>
 
+                    <!-- BOTTOM SECTION -->
+                    <div class="bottom-section">
+                        <!-- SIGNATURE AREA WITH STAMP -->
                         <div class="signature-area">
                             <div class="signature-box">
-                                <p style="font-size: 9.5px; margin-bottom: 20px; color: #627D98;">Employee Acceptance:</p>
+                                <p style="font-size: 9px; margin-bottom: 25px; color: #627D98;">Employee Signature & Date:</p>
                                 <div class="signature-line"></div>
                                 <div class="signature-name" id="out-name-sign">[Candidate Name]</div>
-                                <div class="signature-designation">Signature & Date</div>
                             </div>
                             <div class="signature-box" style="text-align: right;">
-                                <p style="font-size: 9.5px; margin-bottom: 5px; color: #627D98;">For NexGen DataWorks:</p>
-                                <!-- Yahan Signature Image Add Kiya Hai -->
-                                <img src="signature.png" alt="Signature" style="height: 40px; width: auto; margin-bottom: 5px; margin-left: auto; display: block;">
+                                <p style="font-size: 9px; margin-bottom: 5px; color: #627D98; padding-right: 20px;">Approved By:</p>
+
+                                <div style="position: relative; height: 40px; margin-bottom: 5px;">
+                                    <img src="stamp.png" alt="Stamp" class="stamp-img">
+                                </div>
+
                                 <div class="signature-line" style="margin-left: auto;"></div>
                                 <div class="signature-name">Shivam Kumar</div>
                                 <div class="signature-designation">Founder, NexGen DataWorks</div>
                             </div>
                         </div>
+
+                        <!-- FOOTER -->
+                        <div class="footer">
+                            <p><strong>NEXGEN DATAWORKS</strong> | Research • Connect • Grow</p>
+                            <p>Online Business Research & Data Operations | 100% Remote / Work From Home</p>
+                        </div>
                     </div>
 
-                    <div class="footer">
-                        <p><strong>NEXGEN DATAWORKS</strong> | Research • Connect • Grow</p>
-                        <p>Online Business Research & Data Operations | 100% Remote / Work From Home</p>
-                    </div>
                 </div>
-                <!-- A4 PAGE ENDS -->
             </div>
         </div>
     </div>
 
     <script>
-        // --- PASSWORD LOGIC ---
-        // Yahan apna password set karein
+        // PASSWORD
         const CORRECT_PASSWORD = "NexGen@2026";
 
         function checkPassword() {
@@ -755,12 +835,11 @@
             const errorMsg = document.getElementById('error-msg');
 
             if (input === CORRECT_PASSWORD) {
-                // Password Sahi hai
                 document.getElementById('password-screen').style.display = 'none';
                 document.getElementById('main-content').style.display = 'block';
                 errorMsg.style.display = 'none';
 
-                // Set current date
+                // Date
                 const today = new Date();
                 const options = {
                     year: 'numeric',
@@ -769,44 +848,71 @@
                 };
                 document.getElementById('currentDate').textContent = today.toLocaleDateString('en-GB', options);
             } else {
-                // Password Galat hai
                 errorMsg.style.display = 'block';
                 document.getElementById('password-input').value = '';
                 document.getElementById('password-input').focus();
             }
         }
 
-        // Enter key dabane par bhi password check ho
         document.getElementById('password-input').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 checkPassword();
             }
         });
 
-        // --- LETTER GENERATION LOGIC ---
+        // HANDLE OTHER DESIGNATION
+        document.getElementById('designation').addEventListener('change', function() {
+            const otherInput = document.getElementById('otherDesignation');
+            if (this.value === 'Other') {
+                otherInput.style.display = 'block';
+                otherInput.required = true;
+            } else {
+                otherInput.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+            }
+        });
+
+        // --- EMPLOYEE ID AUTO GENERATOR ---
+        function autoGenerateID() {
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const id = `NGD-EMP-${randomNum}`;
+            document.getElementById('employeeId').value = id;
+        }
+
+        window.onload = function() {
+            autoGenerateID();
+        };
+
+        // GENERATE LETTER
         function generateLetter(e) {
             e.preventDefault();
 
             const name = document.getElementById('candidateName').value;
-            const designation = document.getElementById('designation').value;
-            const joiningDate = document.getElementById('joiningDate').value;
+            const empId = document.getElementById('employeeId').value;
+            const designationSelect = document.getElementById('designation').value;
+            const otherDesignation = document.getElementById('otherDesignation').value;
             const employmentType = document.getElementById('employmentType').value;
+            const joiningDate = document.getElementById('joiningDate').value;
             const address = document.getElementById('candidateAddress').value;
             const email = document.getElementById('candidateEmail').value;
             const mobile = document.getElementById('candidateMobile').value;
-            const refNo = document.getElementById('refNo').value;
+
+            let finalDesignation = designationSelect === 'Other' ? otherDesignation : designationSelect;
 
             document.getElementById('out-name').textContent = name;
             document.getElementById('out-name-salutation').textContent = name;
             document.getElementById('out-name-sign').textContent = name;
-            document.getElementById('out-designation').textContent = designation;
-            document.getElementById('out-designation-table').textContent = designation;
+            document.getElementById('out-emp-id').textContent = empId;
+            document.getElementById('out-designation').textContent = finalDesignation;
+            document.getElementById('out-designation-table').textContent = finalDesignation;
+            document.getElementById('out-employment-type').textContent = employmentType;
             document.getElementById('out-joining-date').textContent = joiningDate;
-            document.getElementById('out-employment').textContent = employmentType;
             document.getElementById('out-address').textContent = address;
             document.getElementById('out-email').textContent = email;
             document.getElementById('out-mobile').textContent = mobile;
-            document.getElementById('out-ref').textContent = refNo;
+
+            document.title = `${name} - NexGen DataWorks Joining Letter`;
 
             document.getElementById('form-section').style.display = 'none';
             document.getElementById('preview-section').style.display = 'block';
